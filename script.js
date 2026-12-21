@@ -1,13 +1,13 @@
 /**
  * Code Timer Tracker — Core Application Engine
- * Developed by Mohammad Abu Khashreef • Code Elta6ur
+ * Developed by Mohammad Abu Kashreef • Code Elta6ur
  * Local-First Developer Productivity Engine
  */
 
 const I18N = {
     en: {
         app_title: "Code Timer Tracker",
-        app_sub: "by Mohammad Abu Khashreef",
+        app_sub: "by Mohammad Abu Kashreef",
         search_actions: "Search / Actions",
         focus: "Focus",
         log_time: "Log Time",
@@ -227,7 +227,11 @@ const I18N = {
         about_license: "Licensing",
         about_license_val: "MIT License",
         about_eco_title: "Code Elta6ur Ecosystem",
-        about_eco_sub: "Verified platforms, engineering tools, and development properties.",
+        about_eco_sub: "Founded by Mohammad Abu Kashreef — verified platforms, engineering tools, and development properties.",
+        eco_central: "Central ecosystem page",
+        eco_group_core: "Core",
+        eco_group_products: "Products",
+        eco_group_tools: "Live GitHub Tools",
         eco_edu: "Educational Platform",
         eco_software: "Software Company",
         eco_portfolio: "Developer Showcase Platform",
@@ -574,7 +578,11 @@ const I18N = {
         about_license: "الترخيص",
         about_license_val: "ترخيص MIT",
         about_eco_title: "منظومة كود التطور (Code Elta6ur)",
-        about_eco_sub: "المنصات والأدوات الهندسية والمستودعات البرمجية المعتمدة.",
+        about_eco_sub: "أسسها محمد ابو خشريف — المنصات والأدوات الهندسية والمستودعات البرمجية المعتمدة.",
+        eco_central: "الصفحة المركزية للمنظومة",
+        eco_group_core: "النواة",
+        eco_group_products: "المنتجات",
+        eco_group_tools: "أدوات GitHub الحية",
         eco_edu: "منصة تعليمية",
         eco_software: "شركة برمجيات",
         eco_portfolio: "منصة استعراض أعمال المطورين",
@@ -3318,7 +3326,7 @@ class AppEngine {
         const backupData = {
             version: '2.0',
             exportedAt: new Date().toISOString(),
-            author: 'Mohammad Abu Khashreef',
+            author: 'Mohammad Abu Kashreef',
             organization: 'Code Elta6ur',
             projects: this.state.projects,
             tasks: this.state.tasks,
@@ -3737,7 +3745,7 @@ class AppEngine {
             { group: isAr ? 'منظومة كود التطور' : 'Code Elta6ur Ecosystem', icon: 'fa-graduation-cap', label: isAr ? 'منصة كود التطور التعليمية' : 'Code Elta6ur — Educational Platform', action: () => window.open('https://code-elta6ur.com/', '_blank') },
             { group: isAr ? 'منظومة كود التطور' : 'Code Elta6ur Ecosystem', icon: 'fa-building', label: isAr ? 'شركة كود التطور للبرمجيات' : 'Code Elta6ur — Software Company', action: () => window.open('https://code-elta6ur.net/', '_blank') },
             { group: isAr ? 'منظومة كود التطور' : 'Code Elta6ur Ecosystem', icon: 'fa-id-card', label: isAr ? 'منصة بناء البورتفوليو' : 'Code Elta6ur — Portfolio Builder', action: () => window.open('https://portfolio.code-elta6ur.net/', '_blank') },
-            { group: isAr ? 'منظومة كود التطور' : 'Code Elta6ur Ecosystem', icon: 'fa-user-tie', label: isAr ? 'معرض أعمال محمد أبو خشريف' : 'Mohammad Abu Khashreef — Portfolio', action: () => window.open('https://mohammad.code-elta6ur.com/', '_blank') }
+            { group: isAr ? 'منظومة كود التطور' : 'Code Elta6ur Ecosystem', icon: 'fa-user-tie', label: isAr ? 'معرض أعمال محمد أبو خشريف' : 'Mohammad Abu Kashreef — Portfolio', action: () => window.open('https://mohammad.code-elta6ur.com/', '_blank') }
         ];
 
         // Also dynamically add quick track commands for each project
