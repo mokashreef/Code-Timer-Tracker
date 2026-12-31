@@ -6,7 +6,7 @@
 
 **[ 🌐 English Version ](README.md) • [ 🌐 النسخة العربية ](README.ar.md)**
 
-[![الإصدار](https://img.shields.io/badge/الإصدار-v2.5.0-10b981?style=flat-square)](https://github.com/mokashreef/Code-Timer-Tracker)
+[![الإصدار](https://img.shields.io/badge/إصدار%20الويب%20PWA-v2.5.0-10b981?style=flat-square)](https://github.com/mokashreef/Code-Timer-Tracker)
 [![CI](https://github.com/mokashreef/Code-Timer-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mokashreef/Code-Timer-Tracker/actions/workflows/ci.yml)
 [![تطبيق أندرويد](https://img.shields.io/badge/تطبيق%20أندرويد%20APK-يعمل%20100%25%20بدون%20إنترنت%20(1.7MB)-success?style=flat-square&logo=android)](release/code-timer-tracker.apk)
 [![PWA جاهز](https://img.shields.io/badge/PWA-كاش%20كامل%20بدون%20نت-blueviolet?style=flat-square)](manifest.json)
@@ -15,6 +15,8 @@
 [![الخصوصية](https://img.shields.io/badge/البيانات-محلية%20100%25%20(بدون%20تتبع)-06b6d4?style=flat-square)](#)
 
 **تطوير: [محمد أبو خشريف](https://mohammad.code-elta6ur.com/) • جزء من منظومة [كود التطور (Code Elta6ur)](https://code-elta6ur.net/)**
+
+> **الإصدارات:** نسخة الويب/PWA هي **v2.5.0**، وأحدث APK أندرويد متاح هو **v2.4.3** — لا يوجد APK بإصدار v2.5.0 بعد.
 
 **[🚀 فتح التطبيق المباشر (Live Demo)](https://mokashreef.github.io/Code-Timer-Tracker/) • [📱 تحميل تطبيق أندرويد APK (مباشر)](https://github.com/mokashreef/Code-Timer-Tracker/raw/main/release/code-timer-tracker.apk) • [📥 رابط تنزيل GitHub Pages](https://mokashreef.github.io/Code-Timer-Tracker/release/code-timer-tracker.apk)**
 

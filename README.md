@@ -5,6 +5,8 @@
 **النسخة الحية (PWA):** https://mokashreef.github.io/Code-Timer-Tracker/
 **APK أندرويد دون اتصال:** `release/code-timer-tracker.apk` في هذا المستودع.
 
+**الإصدارات:** نسخة الويب/PWA هي **v2.5.0** (كما في `package.json`)، وأحدث APK أندرويد متاح هو **v2.4.3** (`release/code-timer-tracker-v2.4.3.apk`) — لا يوجد APK بإصدار v2.5.0 بعد.
+
 ## المزايا
 
 - مؤقت جلسات بدء/إيقاف/استئناف/حفظ، مع استعادة بعد إغلاق المتصفح، وفترات تركيز (Pomodoro).
