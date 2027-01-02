@@ -5,7 +5,7 @@
   "main": "script.js",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/test_engine.js",
+    "test": "node --test tests/test_engine.js tests/test_sw.js",
     "build:apk": "powershell -ExecutionPolicy Bypass -File ./build_apk.ps1"
   },
   "keywords": [
