@@ -3,7 +3,8 @@
    Guarantees 100% Offline Capability & Instant Cache-First Response
    ===================================================================== */
 
-const CACHE_NAME = 'code-timer-tracker-v2.5.0';
+// Bump on every release: activate() deletes every older cache.
+const CACHE_NAME = 'code-timer-tracker-v2.5.1';
 
 const PRECACHE_URLS = [
     './',
@@ -24,7 +25,13 @@ const PRECACHE_URLS = [
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(PRECACHE_URLS);
+            // cache.addAll() is atomic: a single missing/renamed asset
+            // (e.g. one webfont) rejects the whole install and the app
+            // loses offline support entirely. Precache best-effort so
+            // one bad URL cannot take the rest down with it.
+            return Promise.allSettled(
+                PRECACHE_URLS.map((url) => cache.add(url))
+            );
         }).then(() => self.skipWaiting())
     );
 });
@@ -45,9 +52,37 @@ self.addEventListener('message', (event) => {
     }
 });
 
+function isNavigationRequest(request) {
+    return request.mode === 'navigate' ||
+        (request.headers.get('accept') || '').includes('text/html');
+}
+
 self.addEventListener('fetch', (event) => {
     // Only intercept GET requests
     if (event.request.method !== 'GET') return;
+
+    // HTML is network-first: cache-first HTML pinned users to the
+    // first deployed index.html forever (its versioned script/style
+    // URLs never changed), so shipped fixes never reached them.
+    // Fresh HTML also refreshes the cached copy used offline.
+    if (isNavigationRequest(event.request)) {
+        event.respondWith(
+            fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200 &&
+                    networkResponse.type === 'basic') {
+                    const responseToCache = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put('./index.html', responseToCache);
+                    });
+                }
+                return networkResponse;
+            }).catch(() =>
+                caches.match('./index.html')
+                    .then((cached) => cached || caches.match(event.request))
+            )
+        );
+        return;
+    }
 
     event.respondWith(
         caches.match(event.request, { ignoreSearch: false }).then((cachedResponse) => {
@@ -67,11 +102,6 @@ self.addEventListener('fetch', (event) => {
                 });
 
                 return networkResponse;
-            }).catch(() => {
-                // If offline and requesting an HTML page, serve cached index.html
-                if (event.request.headers.get('accept')?.includes('text/html')) {
-                    return caches.match('./index.html');
-                }
             });
         })
     );
